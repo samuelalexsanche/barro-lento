@@ -20,8 +20,8 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=1">
-<script src="app.js?v=1" defer></script>
+<link rel="stylesheet" href="styles.css?v=2">
+<script src="app.js?v=2" defer></script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://samuelalexsanche.github.io/barro-lento/#pagina", "url": "https://samuelalexsanche.github.io/barro-lento/", "name": "Barro Lento, página de práctica", "description": "Página de práctica de un taller de cerámica ficticio.", "inLanguage": "es-MX"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Necesito experiencia?", "acceptedAnswer": {"@type": "Answer", "text": "No. Las clases de modelado y de torno son para quien nunca ha tocado el barro."}}, {"@type": "Question", "name": "¿Me llevo mi pieza el mismo día?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tarda unas 3 semanas en secarse, hornearse y esmaltarse. Después pasas por ella al taller."}}, {"@type": "Question", "name": "¿Qué incluye el precio?", "acceptedAnswer": {"@type": "Answer", "text": "El barro, las herramientas, el mandil, el esmaltado y el horneado. No pagas nada extra por el horno."}}, {"@type": "Question", "name": "¿Cómo aparto mi lugar?", "acceptedAnswer": {"@type": "Answer", "text": "Mandas un mensaje por WhatsApp con la clase y el día. Revisamos si hay cupo y lo apartas con el 50% de anticipo por transferencia. El resto lo pagas el día de la clase. El curso mensual se paga completo al inicio del mes."}}, {"@type": "Question", "name": "¿Puedo cambiar la fecha?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, si avisas con 48 horas de anticipación. Si avisas después, se pierde el anticipo."}}, {"@type": "Question", "name": "¿Cuánto cuesta una clase de cerámica?", "acceptedAnswer": {"@type": "Answer", "text": "El modelado a mano cuesta $550 por persona y el torno $750. La cita en pareja cuesta $1,400 por los dos y el curso mensual de 4 clases, $2,200."}}]}]}
 </script>
@@ -35,9 +35,9 @@
 <header class="barra">
   <a class="marca" href="#inicio" aria-label="Barro Lento, inicio"><svg aria-hidden="true"><use href="#firma"/></svg></a>
   <nav aria-label="Secciones">
-    <a href="#piezas">Piezas</a>
-    <a href="#horarios">Horarios</a>
+    <a href="#horarios">Clases</a>
     <a href="#taller">El taller</a>
+    <a href="#piezas">Piezas</a>
     <a href="#grupos">Grupos</a>
     <a href="#dudas">Dudas</a>
   </nav>
@@ -48,29 +48,30 @@
 
 <section class="portada" id="inicio" aria-labelledby="titulo">
   <div class="portada-texto">
-    <h1 id="titulo">Elige qué quieres hacer con tus manos</h1>
+    <h1 id="titulo">Haz tu propia pieza de cerámica</h1>
     <div class="fichas" aria-live="polite">
       <div class="ficha activa" data-ficha="inicio">
-        <p>Clases de cerámica para principiantes en Guadalajara. Toca una pieza y mira de qué va cada clase.</p>
+        <p>Clases de 2 horas en Guadalajara. No necesitas experiencia y todo el material está incluido.</p>
+        <p class="pista">Toca una pieza para ver su clase.</p>
         <button class="boton" type="button" data-pedir>Pedir mi lugar</button>
       </div>
       <div class="ficha" data-ficha="modelado">
-        <p><strong>Modelado a mano</strong> Pellizcas, estiras y alisas el barro hasta que aparece tu pieza. Es la más tranquila para empezar.</p>
+        <p><strong>Modelado a mano</strong> Le das forma al barro solo con tus manos, en la mesa. Es la más fácil para empezar.</p>
         <p class="cuando">Martes a viernes, 5 pm. Sábado 10 am, domingo 11 am. <span>$550 por persona</span></p>
         <button class="boton" type="button" data-pedir="modelado">Pedir mi lugar</button>
       </div>
       <div class="ficha" data-ficha="torno">
-        <p><strong>Torno</strong> El barro gira y tú lo levantas con las dos manos. Se sale de control, y de eso se trata.</p>
+        <p><strong>Torno</strong> El barro gira sobre un plato y tú le das forma con las manos.</p>
         <p class="cuando">Martes, jueves y viernes, 7:30 pm. Sábado 12:30 pm. <span>$750 por persona</span></p>
         <button class="boton" type="button" data-pedir="torno">Pedir mi lugar</button>
       </div>
       <div class="ficha" data-ficha="pareja">
-        <p><strong>Cita en pareja</strong> Dos personas, un torno y barro hasta los codos. Solo hay lugar para tres parejas.</p>
+        <p><strong>Cita en pareja</strong> Una clase de torno para ir con tu pareja. Solo hay lugar para tres parejas.</p>
         <p class="cuando">Sábado, 5 pm. <span>$1,400 por pareja</span></p>
         <button class="boton" type="button" data-pedir="pareja">Pedir mi lugar</button>
       </div>
       <div class="ficha" data-ficha="curso">
-        <p><strong>Curso mensual</strong> Cuatro miércoles seguidos, para que las manos agarren memoria y cada pieza salga mejor.</p>
+        <p><strong>Curso mensual</strong> Cuatro clases, una cada miércoles, para aprender con calma.</p>
         <p class="cuando">Miércoles, 7:30 pm. <span>$2,200 al mes</span></p>
         <button class="boton" type="button" data-pedir="curso">Pedir mi lugar</button>
       </div>
@@ -81,17 +82,17 @@
     <div class="tramo">
       <button class="pieza" type="button" aria-pressed="false" data-clase="modelado" style="--w:449;--h:259">
         <span class="cuerpo"><img src="assets/img/clase-modelado.webp" width="449" height="259" alt=""></span>
-        <span class="nombre">Modelado</span><span class="dato">8 lugares</span>
+        <span class="nombre">Modelado</span><span class="dato">Con tus manos</span>
       </button>
       <button class="pieza" type="button" aria-pressed="false" data-clase="torno" style="--w:280;--h:413">
         <span class="cuerpo"><img src="assets/img/clase-torno.webp" width="280" height="413" alt=""></span>
-        <span class="nombre">Torno</span><span class="dato">6 lugares</span>
+        <span class="nombre">Torno</span><span class="dato">El barro gira</span>
       </button>
     </div>
     <div class="tramo">
       <button class="pieza" type="button" aria-pressed="false" data-clase="pareja" style="--w:526;--h:265">
         <span class="cuerpo"><img src="assets/img/clase-pareja.webp" width="526" height="265" alt=""></span>
-        <span class="nombre">En pareja</span><span class="dato">3 parejas</span>
+        <span class="nombre">En pareja</span><span class="dato">Clase para dos</span>
       </button>
       <button class="pieza" type="button" aria-pressed="false" data-clase="curso" style="--w:357;--h:344">
         <span class="cuerpo"><img src="assets/img/clase-curso.webp" width="357" height="344" alt=""></span>
@@ -101,12 +102,68 @@
   </div>
 </section>
 
+<section class="horarios" id="horarios" aria-labelledby="t-horarios">
+  <h2 id="t-horarios">Aparta tu lugar</h2>
+  <p class="entrada">Todas las clases duran 2 horas e incluyen barro, herramientas, mandil, esmaltado y horneado.</p>
+  <h3 class="paso">1. Elige tu clase</h3>
+  <div class="clases" role="group" aria-label="Elige tu clase">
+    <button type="button" class="clase c-modelado" data-filtro="modelado" aria-pressed="true"><span class="c-nombre">Modelado a mano</span><span class="c-precio">$550</span><span class="c-nota">por persona</span></button>
+    <button type="button" class="clase c-torno" data-filtro="torno" aria-pressed="false"><span class="c-nombre">Torno</span><span class="c-precio">$750</span><span class="c-nota">por persona</span></button>
+    <button type="button" class="clase c-pareja" data-filtro="pareja" aria-pressed="false"><span class="c-nombre">Cita en pareja</span><span class="c-precio">$1,400</span><span class="c-nota">por los dos</span></button>
+    <button type="button" class="clase c-curso" data-filtro="curso" aria-pressed="false"><span class="c-nombre">Curso mensual</span><span class="c-precio">$2,200</span><span class="c-nota">por 4 clases</span></button>
+  </div>
+  <h3 class="paso">2. Elige tu día</h3>
+  <div class="dias" data-dias="modelado" role="group" aria-label="Días de modelado a mano"><p class="cupo">Modelado a mano. Caben 8 personas.</p><button type="button" class="turno" data-clase="modelado" data-dia="martes" data-hora="5 a 7 pm" aria-pressed="false"><span>Martes</span> <span>5 a 7 pm</span></button><button type="button" class="turno" data-clase="modelado" data-dia="miércoles" data-hora="5 a 7 pm" aria-pressed="false"><span>Miércoles</span> <span>5 a 7 pm</span></button><button type="button" class="turno" data-clase="modelado" data-dia="jueves" data-hora="5 a 7 pm" aria-pressed="false"><span>Jueves</span> <span>5 a 7 pm</span></button><button type="button" class="turno" data-clase="modelado" data-dia="viernes" data-hora="5 a 7 pm" aria-pressed="false"><span>Viernes</span> <span>5 a 7 pm</span></button><button type="button" class="turno" data-clase="modelado" data-dia="sábado" data-hora="10 am a 12 pm" aria-pressed="false"><span>Sábado</span> <span>10 am a 12 pm</span></button><button type="button" class="turno" data-clase="modelado" data-dia="domingo" data-hora="11 am a 1 pm" aria-pressed="false"><span>Domingo</span> <span>11 am a 1 pm</span></button></div>
+  <div class="dias" data-dias="torno" role="group" aria-label="Días de torno"><p class="cupo">Torno. Caben 6 personas.</p><button type="button" class="turno" data-clase="torno" data-dia="martes" data-hora="7:30 a 9:30 pm" aria-pressed="false"><span>Martes</span> <span>7:30 a 9:30 pm</span></button><button type="button" class="turno" data-clase="torno" data-dia="jueves" data-hora="7:30 a 9:30 pm" aria-pressed="false"><span>Jueves</span> <span>7:30 a 9:30 pm</span></button><button type="button" class="turno" data-clase="torno" data-dia="viernes" data-hora="7:30 a 9:30 pm" aria-pressed="false"><span>Viernes</span> <span>7:30 a 9:30 pm</span></button><button type="button" class="turno" data-clase="torno" data-dia="sábado" data-hora="12:30 a 2:30 pm" aria-pressed="false"><span>Sábado</span> <span>12:30 a 2:30 pm</span></button></div>
+  <div class="dias" data-dias="pareja" role="group" aria-label="Días de cita en pareja"><p class="cupo">Cita en pareja. Caben 3 parejas.</p><button type="button" class="turno" data-clase="pareja" data-dia="sábado" data-hora="5 a 7 pm" aria-pressed="false"><span>Sábado</span> <span>5 a 7 pm</span></button></div>
+  <div class="dias" data-dias="curso" role="group" aria-label="Días de curso mensual"><p class="cupo">Curso mensual. Caben 6 personas.</p><button type="button" class="turno" data-clase="curso" data-dia="miércoles" data-hora="7:30 a 9:30 pm" aria-pressed="false"><span>Cada miércoles</span> <span>7:30 a 9:30 pm</span></button></div>
+  <h3 class="paso">3. Manda tu mensaje</h3>
+  <div class="elegida">
+    <p class="resumen" aria-live="polite">Primero elige un día.</p>
+    <button class="boton" type="button" data-pedir="seleccion">Pedir mi lugar</button>
+    <p class="despues">Te confirmamos si hay cupo y apartas con la mitad. El resto lo pagas el día de tu clase. <span class="solo-curso">El curso se paga completo al inicio del mes.</span></p>
+  </div>
+</section>
+
+<section class="taller" id="taller" aria-labelledby="t-taller">
+  <h2 id="t-taller">Conoce el taller</h2>
+  <div class="camara">
+    <div class="camara-mov"><img src="assets/img/taller-1536.webp" srcset="assets/img/taller-900.webp 900w, assets/img/taller-1536.webp 1536w" sizes="(max-width: 700px) 180vw, 100vw" width="1536" height="864" loading="lazy" alt="Interior de un taller de cerámica con paredes blancas, repisas de madera llenas de piezas, una mesa larga con bancos y tres tornos junto a una ventana grande"></div>
+  </div>
+  <div class="recorrido">
+    <div class="puntos" role="group" aria-label="Recorre el taller">
+      <button type="button" aria-pressed="true" data-x="50" data-y="50" data-z="1" data-t="Paredes blancas, mucha luz y olor a barro mojado.">Todo el taller</button>
+      <button type="button" aria-pressed="false" data-x="50" data-y="72" data-z="1.5" data-t="Aquí se modela a mano. Caben ocho personas, con mandil y herramientas para cada una.">La mesa larga</button>
+      <button type="button" aria-pressed="false" data-x="4" data-y="40" data-z="1.55" data-t="Aquí descansan las piezas mientras se secan y las que ya están a la venta.">Las repisas</button>
+      <button type="button" aria-pressed="false" data-x="98" data-y="58" data-z="1.55" data-t="Aquí son las clases de torno, el curso y las citas en pareja.">Los tornos</button>
+    </div>
+    <p class="punto-texto" aria-live="polite">Paredes blancas, mucha luz y olor a barro mojado.</p>
+    <p class="ilustrativa">Imagen ilustrativa</p>
+  </div>
+</section>
+
+<section class="proceso" id="proceso" aria-labelledby="t-proceso">
+  <div class="escena">
+    <h2 id="t-proceso">Tu pieza tarda unas 3 semanas en estar lista</h2>
+    <ol class="etapas">
+      <li class="activa"><img src="assets/img/etapa-humedo.webp" width="430" height="430" loading="lazy" alt="Jarrón de barro recién hecho, oscuro y brillante por el agua">
+        <div><h3>El día de tu clase</h3><p>Haces tu pieza y la dejas en el taller. El barro todavía está mojado.</p></div></li>
+      <li><img src="assets/img/etapa-seco.webp" width="430" height="430" loading="lazy" alt="El mismo jarrón seco, pálido y mate">
+        <div><h3>La dejamos secar</h3><p>Si entra mojada al horno se puede quebrar, por eso hay que esperar.</p></div></li>
+      <li><img src="assets/img/etapa-horneado.webp" width="430" height="430" loading="lazy" alt="El mismo jarrón horneado, color terracota">
+        <div><h3>La metemos al horno</h3><p>El calor endurece el barro y lo convierte en cerámica.</p></div></li>
+      <li><img src="assets/img/etapa-esmaltado.webp" width="430" height="430" loading="lazy" alt="El mismo jarrón con esmalte verde olivo brillante">
+        <div><h3>Le ponemos color y vienes por ella</h3><p>El esmalte le da color y brillo. Pasas al taller a recogerla.</p></div></li>
+    </ol>
+  </div>
+</section>
+
 <section class="piezas" id="piezas" aria-labelledby="t-piezas">
   <div class="piezas-texto">
-    <h2 id="t-piezas">También hay piezas listas para irse contigo</h2>
-    <p>Las hacemos a mano en el taller. <span class="raton">Arrastra la repisa</span><span class="dedo">Baja la página y la repisa se mueve contigo. Detenla</span> y toca las que te gusten antes de que se vayan.</p>
+    <h2 id="t-piezas">También vendemos piezas ya hechas</h2>
+    <p>Toca las que te gusten y se guardan en tu lista. <span class="raton">Puedes arrastrar la repisa para ver más.</span><span class="dedo">La repisa se mueve sola. Puedes pausarla.</span></p>
     <div class="seleccion">
-      <p class="vacia">Todavía no eliges ninguna.</p>
+      <p class="vacia">Tu lista está vacía.</p>
       <ul aria-label="Piezas que elegiste"></ul>
       <p class="suma" aria-live="polite"></p>
       <button class="boton" type="button" data-piezas hidden>Preguntar por mis piezas</button>
@@ -183,73 +240,11 @@
   </div>
 </section>
 
-<section class="horarios" id="horarios" aria-labelledby="t-horarios">
-  <h2 id="t-horarios">Escoge tu clase y tu día</h2>
-  <p class="entrada">Todas duran 2 horas e incluyen barro, herramientas, mandil, esmaltado y horneado.</p>
-  <div class="clases" role="group" aria-label="Clases y precios">
-    <button type="button" class="clase c-modelado" data-filtro="modelado" aria-pressed="false">
-      <span class="c-nombre">Modelado a mano</span><span class="c-precio">$550</span><span class="c-nota">por persona, 8 lugares</span></button>
-    <button type="button" class="clase c-torno" data-filtro="torno" aria-pressed="false">
-      <span class="c-nombre">Torno</span><span class="c-precio">$750</span><span class="c-nota">por persona, 6 lugares</span></button>
-    <button type="button" class="clase c-pareja" data-filtro="pareja" aria-pressed="false">
-      <span class="c-nombre">Cita en pareja</span><span class="c-precio">$1,400</span><span class="c-nota">en torno, 3 parejas</span></button>
-    <button type="button" class="clase c-curso" data-filtro="curso" aria-pressed="false">
-      <span class="c-nombre">Curso mensual</span><span class="c-precio">$2,200</span><span class="c-nota">4 clases, 6 lugares</span></button>
-  </div>
-  <div class="semana">
-    <div class="horas" aria-hidden="true"><span style="--i:10">10 am</span><span style="--i:12">12 pm</span><span style="--i:14">2 pm</span><span style="--i:17">5 pm</span><span style="--i:19">7 pm</span><span style="--i:21">9 pm</span></div>
-    <div class="dia"><h3>Lunes</h3><div class="turnos"><span class="cerrado">Cerrado</span></div></div>
-    <div class="dia"><h3>Martes</h3><div class="turnos"><button type="button" class="turno c-modelado" data-clase="modelado" data-dia="martes" data-hora="5 pm" aria-pressed="false" style="--i:17"><span>Modelado</span> <span>5 pm</span></button><button type="button" class="turno c-torno" data-clase="torno" data-dia="martes" data-hora="7:30 pm" aria-pressed="false" style="--i:19.5"><span>Torno</span> <span>7:30 pm</span></button></div></div>
-    <div class="dia"><h3>Miércoles</h3><div class="turnos"><button type="button" class="turno c-modelado" data-clase="modelado" data-dia="miércoles" data-hora="5 pm" aria-pressed="false" style="--i:17"><span>Modelado</span> <span>5 pm</span></button><button type="button" class="turno c-curso" data-clase="curso" data-dia="miércoles" data-hora="7:30 pm" aria-pressed="false" style="--i:19.5"><span>Curso</span> <span>7:30 pm</span></button></div></div>
-    <div class="dia"><h3>Jueves</h3><div class="turnos"><button type="button" class="turno c-modelado" data-clase="modelado" data-dia="jueves" data-hora="5 pm" aria-pressed="false" style="--i:17"><span>Modelado</span> <span>5 pm</span></button><button type="button" class="turno c-torno" data-clase="torno" data-dia="jueves" data-hora="7:30 pm" aria-pressed="false" style="--i:19.5"><span>Torno</span> <span>7:30 pm</span></button></div></div>
-    <div class="dia"><h3>Viernes</h3><div class="turnos"><button type="button" class="turno c-modelado" data-clase="modelado" data-dia="viernes" data-hora="5 pm" aria-pressed="false" style="--i:17"><span>Modelado</span> <span>5 pm</span></button><button type="button" class="turno c-torno" data-clase="torno" data-dia="viernes" data-hora="7:30 pm" aria-pressed="false" style="--i:19.5"><span>Torno</span> <span>7:30 pm</span></button></div></div>
-    <div class="dia"><h3>Sábado</h3><div class="turnos"><button type="button" class="turno c-modelado" data-clase="modelado" data-dia="sábado" data-hora="10 am" aria-pressed="false" style="--i:10"><span>Modelado</span> <span>10 am</span></button><button type="button" class="turno c-torno" data-clase="torno" data-dia="sábado" data-hora="12:30 pm" aria-pressed="false" style="--i:12.5"><span>Torno</span> <span>12:30 pm</span></button><button type="button" class="turno c-pareja" data-clase="pareja" data-dia="sábado" data-hora="5 pm" aria-pressed="false" style="--i:17"><span>En pareja</span> <span>5 pm</span></button></div></div>
-    <div class="dia"><h3>Domingo</h3><div class="turnos"><button type="button" class="turno c-modelado" data-clase="modelado" data-dia="domingo" data-hora="11 am" aria-pressed="false" style="--i:11"><span>Modelado</span> <span>11 am</span></button></div></div>
-  </div>
-  <div class="elegida">
-    <p aria-live="polite">Toca un horario para elegirlo.</p>
-    <button class="boton" type="button" data-pedir="seleccion">Pedir mi lugar</button>
-  </div>
-</section>
-
-<section class="taller" id="taller" aria-labelledby="t-taller">
-  <h2 id="t-taller">Este es el lugar</h2>
-  <div class="camara">
-    <div class="camara-mov"><img src="assets/img/taller-1536.webp" srcset="assets/img/taller-900.webp 900w, assets/img/taller-1536.webp 1536w" sizes="(max-width: 700px) 180vw, 100vw" width="1536" height="864" loading="lazy" alt="Interior de un taller de cerámica con paredes blancas, repisas de madera llenas de piezas, una mesa larga con bancos y tres tornos junto a una ventana grande"></div>
-  </div>
-  <div class="recorrido">
-    <div class="puntos" role="group" aria-label="Recorre el taller">
-      <button type="button" aria-pressed="true" data-x="50" data-y="50" data-z="1" data-t="Paredes blancas, mucha luz y olor a barro mojado.">Todo el taller</button>
-      <button type="button" aria-pressed="false" data-x="50" data-y="72" data-z="1.5" data-t="Aquí se modela a mano. Caben ocho personas, con mandil y herramientas para cada una.">La mesa larga</button>
-      <button type="button" aria-pressed="false" data-x="4" data-y="40" data-z="1.55" data-t="Aquí descansan las piezas mientras se secan y las que ya están a la venta.">Las repisas</button>
-      <button type="button" aria-pressed="false" data-x="98" data-y="58" data-z="1.55" data-t="Aquí son las clases de torno, el curso y las citas en pareja.">Los tornos</button>
-    </div>
-    <p class="punto-texto" aria-live="polite">Paredes blancas, mucha luz y olor a barro mojado.</p>
-    <p class="ilustrativa">Imagen ilustrativa</p>
-  </div>
-</section>
-
-<section class="proceso" id="proceso" aria-labelledby="t-proceso">
-  <div class="escena">
-    <h2 id="t-proceso">Tu pieza tarda unas 3 semanas en estar lista</h2>
-    <ol class="etapas">
-      <li class="activa"><img src="assets/img/etapa-humedo.webp" width="430" height="430" loading="lazy" alt="Jarrón de barro recién hecho, oscuro y brillante por el agua">
-        <div><h3>El día de tu clase</h3><p>Sale de tus manos suave, pesada y llena de agua. La dejas en la repisa y te vas con las uñas sucias.</p></div></li>
-      <li><img src="assets/img/etapa-seco.webp" width="430" height="430" loading="lazy" alt="El mismo jarrón seco, pálido y mate">
-        <div><h3>Se seca sin prisa</h3><p>El agua se va y el barro se aclara. Si entra húmeda al horno se puede quebrar, por eso esperamos.</p></div></li>
-      <li><img src="assets/img/etapa-horneado.webp" width="430" height="430" loading="lazy" alt="El mismo jarrón horneado, color terracota">
-        <div><h3>Pasa por el horno</h3><p>El calor la vuelve cerámica. Ya no se deshace con el agua y toma su color terracota.</p></div></li>
-      <li><img src="assets/img/etapa-esmaltado.webp" width="430" height="430" loading="lazy" alt="El mismo jarrón con esmalte verde olivo brillante">
-        <div><h3>Se esmalta y vienes por ella</h3><p>El esmalte le da color y brillo. Cuando está lista pasas al taller a recogerla.</p></div></li>
-    </ol>
-  </div>
-</section>
-
 <section class="grupos" id="grupos" aria-labelledby="t-grupos">
   <figure><img src="assets/img/manos-960.webp" srcset="assets/img/manos-560.webp 560w, assets/img/manos-960.webp 960w" sizes="(max-width: 700px) 92vw, 38vw" width="960" height="1280" loading="lazy" alt="Manos cubiertas de barro dando forma a tazones sobre una mesa de madera"><figcaption>Imagen ilustrativa</figcaption></figure>
   <div class="grupos-texto">
-    <h2 id="t-grupos">Trae a tu equipo o a tus amigas</h2>
-    <p>Cumpleaños, despedidas o la actividad de tu empresa. Recibimos grupos de 10 a 20 personas y te cotizamos según la fecha.</p>
+    <h2 id="t-grupos">Clases para grupos y empresas</h2>
+    <p>Para cumpleaños, despedidas o tu equipo de trabajo. Recibimos de 10 a 20 personas.</p>
     <label for="personas">¿Cuántas personas van? <output for="personas">12</output></label>
     <input id="personas" type="range" min="10" max="20" value="12" step="1">
     <div class="tazas" aria-hidden="true"></div>
@@ -258,7 +253,7 @@
 </section>
 
 <section class="dudas" id="dudas" aria-labelledby="t-dudas">
-  <h2 id="t-dudas">Lo que casi todos preguntan</h2>
+  <h2 id="t-dudas">Preguntas frecuentes</h2>
   <div class="lista">
     <details name="dudas"><summary>¿Necesito experiencia?</summary><p>No. Las clases de modelado y de torno son para quien nunca ha tocado el barro.</p></details>
     <details name="dudas"><summary>¿Me llevo mi pieza el mismo día?</summary><p>No. Tarda unas 3 semanas en secarse, hornearse y esmaltarse. Después pasas por ella al taller.</p></details>
@@ -270,7 +265,7 @@
 </section>
 
 <section class="visita" id="visita" aria-labelledby="t-visita">
-  <h2 id="t-visita">Nos vemos en el taller</h2>
+  <h2 id="t-visita">Dónde estamos</h2>
   <address>Calle del Torno 128<br>Col. Los Alfareros, Guadalajara</address>
   <dl>
     <div><dt>Martes a viernes</dt><dd>5 a 9:30 pm</dd></div>

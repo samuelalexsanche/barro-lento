@@ -79,7 +79,7 @@ h1{font-size:clamp(2.75rem,min(6.6vw,11.6svh),6rem);line-height:.93;max-width:11
 .nombre{font-weight:700;font-size:1.1875rem;font-stretch:86%;padding-top:11px;height:37px}
 .dato{font-size:.9375rem;height:39px;font-variant-numeric:tabular-nums}
 .portada .pieza[aria-pressed=true]{--sube:-16px}
-.nombre,.c-nombre{background:linear-gradient(var(--terra),var(--terra)) 0 100%/0 3px no-repeat;transition:background-size .3s var(--sale)}
+.nombre{background:linear-gradient(var(--terra),var(--terra)) 0 100%/0 3px no-repeat;transition:background-size .3s var(--sale)}
 .portada .pieza .nombre{height:auto;padding-bottom:3px;margin-bottom:3px}
 .portada .pieza[aria-pressed=true] .nombre{background-size:100% 3px}
 .pieza:active .cuerpo{transition-duration:.12s;transform:translateY(var(--sube,0)) rotate(var(--giro,0deg)) scale(.97)}
@@ -93,7 +93,7 @@ h1{font-size:clamp(2.75rem,min(6.6vw,11.6svh),6rem);line-height:.93;max-width:11
 @keyframes poner{from{transform:translateY(-34px) rotate(-3deg)}}
 
 /* Repisa tren */
-.piezas{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--luz)}
+.piezas{margin-top:clamp(64px,9vh,110px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--luz)}
 .piezas-texto{padding:clamp(64px,11vh,130px) var(--borde) 48px;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .piezas-texto>p{max-width:27rem}
 .seleccion{display:grid;gap:12px;justify-items:start;min-height:150px;margin-top:8px}
@@ -122,37 +122,40 @@ h1{font-size:clamp(2.75rem,min(6.6vw,11.6svh),6rem);line-height:.93;max-width:11
 .ida .cuerpo{--sube:-70px;--giro:7deg}
 .tomada .cuerpo{--sube:-46px;--giro:-9deg}
 .tren .ida::before,.tren .tomada::before{opacity:.75}
+.tren .ida:not(.tomada) :is(.nombre,.dato){opacity:0}
+.tren :is(.nombre,.dato){transition:opacity .25s}
 .tren .tomada .dato{font-size:0}
 .tren .tomada .dato::after{content:"En tu lista";font-size:.9375rem;font-weight:650;color:var(--terra)}
 
 /* Horarios */
 .horarios{padding:clamp(72px,12vh,140px) var(--borde) clamp(64px,9vh,110px)}
 .entrada{margin-top:16px;max-width:36rem}
-.clases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px clamp(16px,3.6vw,56px);margin:34px 0 30px}
-.clase{text-align:left;display:grid;justify-items:start;border-top:10px solid var(--c);padding:12px 0 10px;transition:opacity .25s}
+.paso{margin:44px 0 16px}
+.clases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .c-modelado{--c:var(--terra);--ct:#fff}.c-torno{--c:var(--olivo);--ct:#fff}.c-pareja{--c:#E0A183;--ct:#2C1A10}.c-curso{--c:#BFC79F;--ct:#262C16}
-.c-nombre{font-weight:650;padding-bottom:3px}
-.c-precio{font-size:2.35rem;line-height:1.1;font-weight:750;font-stretch:78%;font-variant-numeric:tabular-nums}
-.c-nota{font-size:.9375rem;color:#4D5438}
-.clase[aria-pressed=true] .c-nombre{background-size:100% 3px}
-.semana{position:relative;--dia:112px}
-.horas{position:relative;height:26px;margin-left:var(--dia);font-size:.875rem;color:#4D5438}
-.horas span{position:absolute;left:calc((var(--i) - 10)/12*100%)}
-.dia{display:grid;grid-template-columns:var(--dia) minmax(0,1fr);align-items:center;min-height:62px}
-.dia:nth-child(even){background:linear-gradient(90deg,transparent var(--dia),#F4F5F0 var(--dia))}
-.dia h3{font-size:1.0625rem;font-stretch:100%;font-weight:600}
-.turnos{position:relative;height:50px}
-.turno{position:absolute;top:0;height:50px;left:calc((var(--i) - 10)/12*100%);width:calc(2/12*100%);background:var(--c);color:var(--ct);border-radius:var(--radio);text-align:left;padding:0 12px;display:grid;align-content:center;line-height:1.2;font-size:.9063rem;transition:opacity .25s,transform .16s var(--sale),box-shadow .2s}
-.turno span:first-child{font-weight:650}
-.turno[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--tinta)}
-.turno:active{transform:scale(.97)}
-.semana.filtrada .turno:not(.si){opacity:.35}
-.cerrado{display:flex;align-items:center;height:50px;color:#5A6147}
-.elegida{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:26px 0 0 112px}
-.elegida p{font-size:1.1875rem;font-weight:600}
+.clase{text-align:left;display:grid;justify-items:start;align-content:start;padding:16px 18px 18px;border-top:10px solid var(--c);background:var(--pared);border-radius:0 0 var(--radio) var(--radio);transition:background-color .25s,color .2s,transform .16s var(--sale)}
+.clase[aria-pressed=true]{background:var(--c);color:var(--ct)}
+.clase:active,.turno:active{transform:scale(.98)}
+.c-nombre{font-weight:650}
+.c-precio{font-size:2.35rem;line-height:1.15;font-weight:750;font-stretch:78%;font-variant-numeric:tabular-nums}
+.c-nota{font-size:.9375rem}
+.dias{display:flex;flex-wrap:wrap;gap:10px}
+.dias+.dias{margin-top:22px}
+.js .dias{display:none;margin:0}
+.js .dias.vista{display:flex}
+.cupo{flex:1 0 100%;margin-bottom:4px}
+.turno{display:grid;text-align:left;min-width:158px;padding:12px 16px;line-height:1.25;border:2px solid var(--tinta);border-radius:var(--radio);transition:background-color .2s,color .2s,transform .16s var(--sale)}
+.turno span:first-child{font-weight:700;font-size:1.125rem}
+.turno[aria-pressed=true]{background:var(--tinta);color:#fff}
+.elegida{display:grid;gap:14px;justify-items:start}
+.resumen{font-size:1.25rem;font-weight:600}
+.despues{max-width:34rem;font-size:.9688rem}
+.js .solo-curso{display:none}
+.js .es-curso .solo-curso{display:inline}
+.pista{font-weight:650}
 @media (prefers-reduced-motion:no-preference){
-  .js .semana:not(.vista) .turno{clip-path:inset(0 100% 0 0)}
-  .js .semana .turno{clip-path:inset(-8px -8px -8px -8px);transition:opacity .25s,transform .16s var(--sale),box-shadow .2s,clip-path .42s var(--sale) calc((var(--i) - 10)*18ms)}
+  .js .dias.vista .turno{animation:asoma .3s var(--sale) backwards}
+  @keyframes asoma{from{opacity:0;transform:translateX(-12px)}}
 }
 
 /* El taller */
@@ -176,7 +179,7 @@ h1{font-size:clamp(2.75rem,min(6.6vw,11.6svh),6rem);line-height:.93;max-width:11
 .escena h2{max-width:13em}
 .etapas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:36px}
 .etapas h3{margin:14px 0 6px}
-.js.mov .proceso{height:340vh}
+.js.mov .proceso{height:280vh}
 .js.mov .escena{position:sticky;top:0;height:100svh;overflow:hidden;padding:0;display:block}
 .js.mov .escena h2{position:absolute;z-index:2;left:var(--borde);top:clamp(96px,14svh,150px);max-width:7.2em}
 .js.mov .etapas{display:block;margin:0}
@@ -240,10 +243,11 @@ address{font-style:normal;font-size:clamp(1.4rem,2.5vw,2.1rem);line-height:1.25;
 @media (hover:hover) and (pointer:fine){
   .boton:hover{background:#8C3316}
   .barra nav a:hover{background-size:100% 2px}
-  .portada .pieza:hover .nombre,.clase:hover .c-nombre{background-size:100% 3px}
+  .portada .pieza:hover .nombre{background-size:100% 3px}
+  .clase:not([aria-pressed=true]):hover{background:var(--yeso)}
   .tren .pieza:not(.ida):not(.tomada):hover{--sube:-8px}
   .puntos button:hover{background-size:100% 3px}
-  .turno:hover{transform:translateY(-2px)}
+  .turno:not([aria-pressed=true]):hover{background:var(--pared)}
 }
 
 @media (max-width:1000px){.barra nav{display:none}.barra .boton{margin-left:auto}}
@@ -270,17 +274,15 @@ address{font-style:normal;font-size:clamp(1.4rem,2.5vw,2.1rem);line-height:1.25;
   .tren::before,.tren::after{width:16px}
   .js .vagon{left:16px;right:16px}
   .js .vagon::after{left:-16px;right:-16px}
-  .clases{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px}
+  .clases{grid-template-columns:1fr 1fr;gap:10px}
+  .clase{padding:12px 12px 14px}
+  .c-nombre{font-size:1rem;letter-spacing:-.01em;white-space:nowrap}
+  .turno{flex:1 1 44%;min-width:0}
   .c-precio{font-size:2rem}
-  .horas{display:none}
-  .dia,.dia:nth-child(even){grid-template-columns:92px minmax(0,1fr);background:none;padding:6px 0;min-height:0}
-  .turnos{height:auto;display:flex;flex-wrap:wrap;gap:8px}
-  .turno{position:static;width:auto;flex:1 1 100px;height:48px;padding:0 10px}
-  .elegida{margin-left:0}
   .camara{height:62svh}
   .recorrido{grid-template-columns:minmax(0,1fr)}
   .etapas{grid-template-columns:1fr 1fr}
-  .js.mov .proceso{height:300vh}
+  .js.mov .proceso{height:250vh}
   .js.mov .escena h2{top:78px;right:var(--borde);max-width:none;font-size:2.1rem}
   .js.mov .etapas img{right:50%;translate:50% 0;bottom:auto;top:25svh;height:min(44svh,84vw)}
   .js.mov .etapas li>div{bottom:auto;top:73svh;width:auto;right:var(--borde)}

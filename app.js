@@ -16,32 +16,35 @@ const CLASES = {
   pareja: ['cita en pareja', '$1,400 por pareja'],
   curso: ['curso mensual', '$2,200 al mes'],
 };
-let turno = null;
+let turno = null, claseVista = 'modelado';
 
-function elegirClase(clase) {
-  $$('.portada .pieza').forEach(b => b.setAttribute('aria-pressed', b.dataset.clase === clase));
-  $$('.ficha').forEach(f => f.classList.toggle('activa', f.dataset.ficha === (clase || 'inicio')));
+// En la portada se puede quitar la elección; en "Aparta tu lugar" siempre hay una clase abierta.
+function elegirClase(clase, enPortada = clase) {
+  $$('.portada .pieza').forEach(b => b.setAttribute('aria-pressed', b.dataset.clase === enPortada));
+  $$('.ficha').forEach(f => f.classList.toggle('activa', f.dataset.ficha === (enPortada || 'inicio')));
+  if (!clase) return;
+  claseVista = clase;
   $$('.clase').forEach(b => b.setAttribute('aria-pressed', b.dataset.filtro === clase));
-  $('.semana').classList.toggle('filtrada', !!clase);
-  $$('.turno').forEach(t => t.classList.toggle('si', t.dataset.clase === clase));
-  if (turno && clase && turno.dataset.clase !== clase) elegirTurno(null);
+  $$('.dias').forEach(d => d.classList.toggle('vista', d.dataset.dias === clase));
+  $('.horarios').classList.toggle('es-curso', clase === 'curso');
+  if (!turno || turno.dataset.clase !== clase) {
+    const unicos = $$('.turno').filter(t => t.dataset.clase === clase);
+    elegirTurno(unicos.length === 1 ? unicos[0] : null);     // si solo hay un día, ya queda elegido
+  }
 }
 function elegirTurno(t) {
   turno = t;
   $$('.turno').forEach(b => b.setAttribute('aria-pressed', b === t));
-  const p = $('.elegida p');
-  if (!t) { p.textContent = 'Toca un horario para elegirlo.'; return; }
+  const p = $('.resumen');
+  if (!t) { p.textContent = 'Primero elige un día.'; return; }
   const [nombre, precio] = CLASES[t.dataset.clase];
-  p.textContent = `${nombre[0].toUpperCase() + nombre.slice(1)}, ${t.dataset.dia} a las ${t.dataset.hora}. ${precio}.`;
+  p.textContent = `${nombre[0].toUpperCase() + nombre.slice(1)}, ${t.dataset.dia} de ${t.dataset.hora}. ${precio}.`;
 }
 $$('.portada .pieza').forEach(b => b.addEventListener('click', () =>
   elegirClase(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.clase)));
-$$('.clase').forEach(b => b.addEventListener('click', () =>
-  elegirClase(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.filtro)));
-$$('.turno').forEach(b => b.addEventListener('click', () => {
-  if ($('.semana').classList.contains('filtrada') && !b.classList.contains('si')) elegirClase(b.dataset.clase);
-  elegirTurno(turno === b ? null : b);
-}));
+$$('.clase').forEach(b => b.addEventListener('click', () => elegirClase(b.dataset.filtro)));
+$$('.turno').forEach(b => b.addEventListener('click', () => elegirTurno(b)));
+elegirClase('modelado', null);
 
 /* ---------- Mensaje de WhatsApp ---------- */
 const dialogo = $('.mensaje');
@@ -55,12 +58,17 @@ $$('[data-pedir]').forEach(b => b.addEventListener('click', () => {
   const v = b.dataset.pedir;
   if (turno && (!v || v === 'seleccion' || v === turno.dataset.clase)) {
     const d = turno.dataset;
-    return mandar(`Hola, quiero pedir mi lugar en ${CLASES[d.clase][0]}, el ${d.dia} a las ${d.hora}. ¿Hay cupo?`);
+    return mandar(`Hola, quiero pedir mi lugar en ${CLASES[d.clase][0]}, el ${d.dia} de ${d.hora}. ¿Hay cupo?`);
   }
   const marcada = $('.portada .pieza[aria-pressed=true]')?.dataset.clase;
+  if (v === 'seleccion') {                                  // falta el día: se lo decimos y lo llevamos ahí
+    $('.resumen').textContent = 'Te falta elegir el día.';
+    $('.dias.vista .turno').focus({ preventScroll: true });
+    return $('.dias.vista').scrollIntoView({ block: 'center' });
+  }
   const c = CLASES[v] ? v : marcada;
-  mandar(c ? `Hola, quiero pedir mi lugar en ${CLASES[c][0]}. ¿Qué días tienen cupo?`
-    : 'Hola, quiero pedir mi lugar en una clase de cerámica. Nunca he tomado una, ¿cuál me recomiendan?');
+  if (!c) return $('#horarios').scrollIntoView();           // sin clase elegida, primero a los tres pasos
+  mandar(`Hola, quiero pedir mi lugar en ${CLASES[c][0]}. ¿Qué días tienen cupo?`);
 }));
 $('.cerrar').addEventListener('click', () => dialogo.close());
 dialogo.addEventListener('click', e => { if (e.target === dialogo) dialogo.close(); });
@@ -182,10 +190,6 @@ $('[data-piezas]').addEventListener('click', () => {
   elegidas.forEach((_, p) => { c[p.dataset.nombre.toLowerCase()] = (c[p.dataset.nombre.toLowerCase()] || 0) + 1; });
   mandar(`Hola, me gustaron estas piezas: ${Object.entries(c).map(([n, k]) => `${k} ${k > 1 ? n.replace(/^(\S+)/, w => w === 'tazón' ? 'tazones' : w + 's').replace('chica', 'chicas').replace('grande', 'grandes') : n}`).join(', ')}. ¿Las tienen disponibles?`);
 });
-
-/* ---------- Horarios: las barras aparecen una vez ---------- */
-const semana = $('.semana');
-new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { semana.classList.add('vista'); o.disconnect(); } }, { threshold: .2 }).observe(semana);
 
 /* ---------- Recorrido por el taller ---------- */
 $$('.puntos button').forEach(b => b.addEventListener('click', () => {
