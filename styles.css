@@ -225,6 +225,12 @@ address{font-style:normal;font-size:clamp(1.4rem,2.5vw,2.1rem);line-height:1.25;
 .pie{background:var(--tinta);color:#E7EBDC;padding:56px var(--borde) calc(28px + env(safe-area-inset-bottom,0px))}
 .pie-firma{width:min(100%,1180px);height:auto;aspect-ratio:4054/770;fill:#E9B79E;overflow:visible}
 .pie p{font-size:.9375rem;max-width:40rem;margin-top:34px}
+/* Firma de Mattera: discreta, con su naranja solo al pasar el cursor */
+.pie .credito{margin-top:14px;font-size:.75rem;color:#A8AC97}
+.credito a{display:inline-flex;align-items:center;gap:5px;padding:12px 0;margin-left:3px;vertical-align:middle;color:#CBCDBD;font-weight:500;text-decoration:none}
+.credito img{width:15px;height:auto;opacity:.8}
+.credito span{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color .2s}
+.credito a:is(:hover,:focus-visible) span{text-decoration-color:#FCA311}
 
 /* Mensaje */
 .mensaje{border:0;border-radius:var(--radio);padding:28px;width:min(92vw,470px);color:var(--tinta);background:#fff}
