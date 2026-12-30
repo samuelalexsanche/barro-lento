@@ -1,0 +1,5 @@
+# Barro Lento
+
+> Página de práctica de diseño web. Barro Lento es un taller de cerámica ficticio: su dirección, teléfono, redes, precios y horarios no son reales.
+
+- [Página](https://samuelalexsanche.github.io/barro-lento/): ejemplo de sitio para un taller de clases de cerámica.

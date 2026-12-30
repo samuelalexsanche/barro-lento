@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://samuelalexsanche.github.io/barro-lento/sitemap.xml
